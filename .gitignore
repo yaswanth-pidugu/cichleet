@@ -1,0 +1,15 @@
+# Environments
+.venv/
+env/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Logs
+logs/
+
+# IDEs
+.vscode/
+.idea/

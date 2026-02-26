@@ -11,6 +11,7 @@ logger = logging.getLogger("LeetCodeScraper.Database")
 
 class DatabaseManager:
     def __init__(self):
+        settings.validate()
         safe_password = quote_plus(settings.DB_PASSWORD)
         self.db_url = (
             f"postgresql://{settings.DB_USER}:{safe_password}@"
@@ -68,4 +69,4 @@ class DatabaseManager:
             logger.error(f"Bulk sync failed: {e}")
             raise
         finally:
-            session.close()
+            self.Session.remove()
